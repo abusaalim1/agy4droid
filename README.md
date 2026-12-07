@@ -42,11 +42,11 @@ Output: `dist/Antigravity.apk`.
 
 If this build helps you, you can support it:
 
-| Method | Address |
-| --- | --- |
-| **USDT (TRON / TRC-20)** | `TGWr6J4xzfiL5KaVVVuvNZm6CwMuyxZo7s` |
-| **Bitcoin** | `bc1qqwsdaa8juzrd698px252lh7t763seac5xy559h` |
-| **UPI** | `aabu.x@fam` |
+<div align="center">
+  <a href="upi://pay?pa=aabu.x@fam&pn=Abu%20Saalim&cu=INR"><img src="https://img.shields.io/badge/donate_with-UPI-5F259F?style=for-the-badge" alt="Donate with UPI" /></a>
+  <a href="https://tronscan.org/#/address/TGWr6J4xzfiL5KaVVVuvNZm6CwMuyxZo7s"><img src="https://img.shields.io/badge/Donate-USDT_(TRON)-26A17B?style=for-the-badge&logo=tether&logoColor=white" alt="Donate USDT" /></a>
+  <a href="https://mempool.space/address/bc1qqwsdaa8juzrd698px252lh7t763seac5xy559h"><img src="https://img.shields.io/badge/Donate-Bitcoin-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Donate Bitcoin" /></a>
+</div>
 
 ## Credits
 
