@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Agy4abu black-glass adaptive-icon background: near-black vertical gradient
+  with a soft top gloss, so the launcher-masked icon reads as a black glass
+  tile (same look as the legacy mipmap tiles). Used by ALL launcher variants
+  (dark + light) — the icon is black glass by design.
+  No border stroke here: the launcher mask (circle/squircle/rounded square)
+  provides the edge; a drawn square border would clip wrongly under round masks.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#242428"
+                android:endColor="#050506"
+                android:angle="270" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#26FFFFFF"
+                android:centerColor="#08FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:centerY="0.45"
+                android:angle="270" />
+        </shape>
+    </item>
+</layer-list>
