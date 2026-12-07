@@ -20,12 +20,11 @@
 - **No in-app updater** — you update when you want, from the release page
 - **No region bypass** — the official login flow, nothing forced
 - **Official Google sign-in** — sign in with your Google account, the real way
-- **Snow in chat** — a small winter touch in the chat box, with an on/off toggle in Settings → General
 - **Black glass icon** — the official Antigravity "A" on a black glass tile
 
 ## Install
 
-1. Download `agy4droid.apk` from the [latest release](https://github.com/abusaalim1/agy4droid/releases/latest).
+1. Download `Antigravity.apk` from the [latest release](https://github.com/abusaalim1/agy4droid/releases/latest).
 2. Uninstall any old `com.agy` build first — this build uses a different signing key.
 3. Install the APK and sign in with your Google account.
 
@@ -37,7 +36,7 @@
 ./build.sh
 ```
 
-Output: `dist/agy4droid.apk`.
+Output: `dist/Antigravity.apk`.
 
 ## Donate
 

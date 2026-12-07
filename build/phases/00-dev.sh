@@ -18,7 +18,7 @@ if [ "$DEV_MODE" -eq 1 ]; then
     OUT_APK="$DIST_DIR/antigravity-dev.apk"
     log "  Configuring DEV edition: package=$PKG_DEV, label='$APP_NAME_DEV', port=$PORT_DEV"
 else
-    OUT_APK="$DIST_DIR/agy4droid.apk"
+    OUT_APK="$DIST_DIR/Antigravity.apk"
     log "  Configuring STANDARD RELEASE edition (without region bypass): $OUT_APK"
 fi
 
