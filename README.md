@@ -19,3 +19,11 @@ Output: `dist/agy4droid.apk`.
 ## License
 
 Apache-2.0. Based on [Yhoanes/antigravity-android](https://github.com/Yhoanes/antigravity-android); see `LICENSE` and `NOTICE`.
+
+## Donate
+
+If this build helps you, you can support it:
+
+- **USDT (TRON / TRC-20):** `TGWr6J4xzfiL5KaVVVuvNZm6CwMuyxZo7s`
+- **Bitcoin:** `bc1qqwsdaa8juzrd698px252lh7t763seac5xy559h`
+- **UPI:** `aabu.x@fam`
