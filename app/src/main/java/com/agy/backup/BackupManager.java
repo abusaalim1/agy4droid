@@ -18,7 +18,6 @@ import com.agy.core.CoreRuntimeState;
 import com.agy.core.CoreServiceLauncher;
 import com.agy.runtime.RuntimeManager;
 import com.agy.ui.MainActivity;
-import com.agy.update.AppUpdateManager;
 import com.agy.util.PathSafety;
 
 import org.json.JSONArray;
@@ -343,7 +342,16 @@ public final class BackupManager {
                 JSONObject manifest = new JSONObject();
                 manifest.put("magic", BACKUP_MAGIC);
                 manifest.put("schemaVersion", SCHEMA_VERSION);
-                manifest.put("appVersion", AppUpdateManager.getInstance(appContext).getInstalledVersion());
+                String backupAppVersion = "2.38.5";
+                try {
+                    android.content.pm.PackageInfo bpi = appContext.getPackageManager()
+                            .getPackageInfo(appContext.getPackageName(), 0);
+                    if (bpi != null && bpi.versionName != null && !bpi.versionName.isEmpty()) {
+                        backupAppVersion = bpi.versionName;
+                    }
+                } catch (Throwable ignored) {
+                }
+                manifest.put("appVersion", backupAppVersion);
                 manifest.put("createdAt", iso.format(new Date()));
                 manifest.put("fileCount", items.size());
                 manifest.put("uncompressedBytes", totalBytes);

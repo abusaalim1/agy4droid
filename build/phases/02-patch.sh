@@ -6,13 +6,10 @@
 # --dry-run runs the patch stage with --dry-run only and stops before packaging.
 
 log "[2/9] patch pipeline (fail-closed)"
+# Agy4abu: region-bypass removed entirely. The eligibility/auth gates patch
+# is NEVER applied; the app uses Google's normal region eligibility + auth.
 PATCH_EXTRA_FLAGS=()
-if [ "${REGION_BYPASS:-0}" -eq 1 ]; then
-    log "  region bypass enabled (applying eligibility & auth gates patch)"
-else
-    log "  standard release: region gates bypass disabled"
-    PATCH_EXTRA_FLAGS+=(--skip-gates)
-fi
+log "  standard release: region gates bypass removed (eligibility patch no longer exists)"
 
 if [ "$NO_PATCH" -eq 1 ]; then
     log "  --no-patch: keeping vanilla core (unpatched, debug only)"

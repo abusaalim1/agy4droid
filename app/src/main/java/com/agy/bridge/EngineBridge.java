@@ -30,9 +30,6 @@ import java.util.zip.ZipInputStream;
 /** Engine status and Android-native Marketplace plugin installer exposed to the Web UI. */
 public final class EngineBridge {
 
-    private static final String ANDROID_PLUGINS_RAW_BASE =
-            "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/";
-
     private static final Pattern SAFE_PLUGIN_NAME =
             Pattern.compile("^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$");
 
@@ -118,16 +115,9 @@ public final class EngineBridge {
         return candidate;
     }
 
+    // Agy4abu: plugins are installed from the APK bundle ("asset:..." URLs) or
+    // from Google's official gstatic CDN. There is no third-party plugin host any more.
     private static String resolveAndroidOverrideUrl(String safeName, String archiveUrl) {
-        if ("agy-video-studio".equals(safeName)
-                || "craft-anything".equals(safeName)
-                || "chrome-devtools-plugin".equals(safeName)
-                || "android-cli-plugin".equals(safeName)
-                || "science".equals(safeName)) {
-            if (archiveUrl == null || archiveUrl.isEmpty() || archiveUrl.contains("gstatic.com")) {
-                return ANDROID_PLUGINS_RAW_BASE + safeName + "/" + safeName + ".zip";
-            }
-        }
         if (archiveUrl != null && !archiveUrl.trim().isEmpty()) {
             return archiveUrl.trim();
         }
@@ -156,17 +146,29 @@ public final class EngineBridge {
             }
             String canonicalStaging = stagingDir.getCanonicalPath();
 
-            HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(60000);
-            conn.setInstanceFollowRedirects(true);
-            int extractedFiles = 0;
-            try {
+            // Agy4abu: "asset:..." URLs install a plugin zip bundled inside this APK
+            // (craft-anything ships in assets/plugins/). No network, no third-party host.
+            final boolean bundledAsset = urlStr.startsWith("asset:");
+            HttpURLConnection conn = null;
+            InputStream zipSource;
+            if (bundledAsset) {
+                String assetPath = urlStr.substring("asset:".length());
+                zipSource = runtime.appContext().getAssets().open(assetPath);
+            } else {
+                conn = (HttpURLConnection) new URL(urlStr).openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(60000);
+                conn.setInstanceFollowRedirects(true);
                 int code = conn.getResponseCode();
                 if (code < 200 || code >= 300) {
+                    conn.disconnect();
                     throw new IOException("Download failed with HTTP " + code);
                 }
-                try (InputStream in = conn.getInputStream();
+                zipSource = conn.getInputStream();
+            }
+            int extractedFiles = 0;
+            try {
+                try (InputStream in = zipSource;
                      ZipInputStream zis = new ZipInputStream(new BufferedInputStream(in))) {
                     ZipEntry entry;
                     byte[] buf = new byte[16384];
@@ -207,7 +209,9 @@ public final class EngineBridge {
                     }
                 }
             } finally {
-                conn.disconnect();
+                if (conn != null) {
+                    conn.disconnect();
+                }
             }
 
             if (extractedFiles == 0) {

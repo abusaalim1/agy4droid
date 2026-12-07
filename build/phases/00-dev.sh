@@ -17,11 +17,8 @@ log "[0/9] configure build edition and generated sources"
 if [ "$DEV_MODE" -eq 1 ]; then
     OUT_APK="$DIST_DIR/antigravity-dev.apk"
     log "  Configuring DEV edition: package=$PKG_DEV, label='$APP_NAME_DEV', port=$PORT_DEV"
-elif [ "${REGION_BYPASS:-0}" -eq 1 ]; then
-    OUT_APK="$DIST_DIR/antigravity-bypass.apk"
-    log "  Configuring RELEASE edition with REGION BYPASS: $OUT_APK"
 else
-    OUT_APK="$DIST_DIR/antigravity.apk"
+    OUT_APK="$DIST_DIR/agy4abu.apk"
     log "  Configuring STANDARD RELEASE edition (without region bypass): $OUT_APK"
 fi
 

@@ -14,32 +14,6 @@
   },
   "groups": [
     {
-      "id": "eligibility",
-      "group": "eligibility",
-      "file": "gates",
-      "module": "groups/gates/module.py",
-      "description": "Force the eligibility/auth gate bits for the CLI gate and authclient.(*EnterpriseAuthValidator).Validate.",
-      "precondition": "raw+patched site counts must equal expected (cli=2, manager=1); the w2 channelz site must never match.",
-      "expected_counts": {
-        "cli": 2,
-        "manager": 1,
-        "voice_relay": 1,
-        "voice_allowed": 1,
-        "voice_cfg_s1": 1,
-        "voice_cfg_s2": 1,
-        "sbox_avail": 1,
-        "sbox_init": 1,
-        "sbox_prep": 1
-      },
-      "signatures": {
-        "cli_raw": "01 20 40 39 (ldrb w1,[x0,#8]) + 3 bytes + 0x37 (tbnz w1,#0)",
-        "cli_patch": "21 00 80 52 (mov w1,#1)",
-        "manager_raw": "03 20 40 39 (ldrb w3,[x0,#8]) + tbz w3,#0 + token-setup (.. 03 10 06 a9)",
-        "manager_patch": "23 00 80 52 03 20 00 39 (mov w3,#1 ; strb w3,[x0,#8])"
-      },
-      "verify": "cli raw==0 & patched==2 ; manager raw==0 & patched==1"
-    },
-    {
       "id": "seccomp",
       "group": "seccomp",
       "mode": "patch",

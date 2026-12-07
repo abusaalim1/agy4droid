@@ -4,93 +4,18 @@
     "customizations": [
       {
         "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/agy-video-studio",
-        "displayName": "AGY Video Studio",
-        "description": "Universal native ARM64 Android video studio: 16:9 YouTube, Vlogs, Split-Screen Podcasts, 9:16 TikTok/Reels & 60fps Keynote trailers via GPU h264_mediacodec, neural ES/EN/PT voiceover, rootless CapCut drafts & Shizuku.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/agy-video-studio.zip?v=2.1.3",
-            "sha256": "21cca780d8f662db254a5dbf787ad2c7d10bba21218544029d0533f886bc3ad2"
-          }
-        },
-        "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg",
-        "version": "2.1.3"
-      },
-      {
-        "marketplace": "antigravity-plugins-official",
         "id": "antigravity-plugins-official/plugin/craft-anything",
         "displayName": "Craft Anything + Ghidra",
-        "description": "302 native ARM64 Rust MCP tools for static software inspection, multi-format binary analysis (ELF, PE, Mach-O, APK/DEX, .NET, WASM, Electron/JS), clean-room rebuilding, and on-demand Android ARM64 Ghidra 12.1.4 decompilation.",
+        "description": "302 native ARM64 Rust MCP tools for static software inspection, multi-format binary analysis (ELF, PE, Mach-O, APK/DEX, .NET, WASM, Electron/JS), clean-room rebuilding, and on-demand Android ARM64 Ghidra 12.1.4 decompilation. [Agy4abu: installed from the app bundle, no download.]",
         "source": {
           "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.4.0-r8",
+            "url": "asset:plugins/craft-anything.zip",
             "sha256": "edd15151e2f4139f7b29fff2fefa87f3458234c6d688596fc08d8093e767603f"
           }
         },
         "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "logo": "craft-anything-logo.svg",
         "version": "0.4.0-r8"
-      },
-      {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/github",
-        "displayName": "GitHub",
-        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.1",
-            "sha256": "5637cc5f6f353c9cabbd5b4f51e06c64c5f7cdd8d8a2db7c0c7e3be2107cb183"
-          }
-        },
-        "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
-        "version": "2.1.1-android"
-      },
-      {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
-        "displayName": "Chrome DevTools",
-        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/chrome-devtools-plugin/chrome-devtools-plugin.zip?v=2.0.0",
-            "sha256": "055c7a64d5234d9dc5ed66d2c3ad3da819429ba66d543284d7ed318e04aaa36c"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
-        "version": "2.0.0-android"
-      },
-      {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/android-cli-plugin",
-        "displayName": "Android CLI",
-        "description": "On-device Android CLI (`android` bridge + Shizuku `rish`), official skills & Android Knowledge Base adapted for ARM64.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625373",
-            "sha256": "527eb08becc331084b3d314d807910167edde3d9167b8323def853a3ef626e7e"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
-        "version": "1.0.16625373-android"
-      },
-      {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/science",
-        "displayName": "Science",
-        "description": "Curated collection of agent skills for science tasks.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/science/science.zip?v=1.3.2",
-            "sha256": "72377c4da2b6d7951bd063ac6491440f5111320d8aaf85feb9c1f685589fcac8"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
-        "version": "1.3.2-android"
       },
       {
         "marketplace": "antigravity-plugins-official",
@@ -307,13 +232,9 @@
       {
         "id": "built-for-android",
         "displayName": "Built for Android",
-        "description": "Native ARM64 plugins engineered for Android: GPU video production, Ghidra binary analysis, local GitHub MCP, headless Chromium, and Shizuku.",
+        "description": "Native ARM64 plugins bundled with Agy4abu: Craft Anything + Ghidra binary analysis.",
         "memberIds": [
-          "antigravity-plugins-official/plugin/agy-video-studio",
-          "antigravity-plugins-official/plugin/craft-anything",
-          "antigravity-plugins-official/plugin/chrome-devtools-plugin",
-          "antigravity-plugins-official/plugin/android-cli-plugin",
-          "antigravity-plugins-official/plugin/github"
+          "antigravity-plugins-official/plugin/craft-anything"
         ]
       },
       {
@@ -334,10 +255,7 @@
         "description": "Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.",
         "memberIds": [
           "antigravity-plugins-official/plugin/gemini-api",
-          "antigravity-plugins-official/plugin/chrome-devtools-plugin",
-          "antigravity-plugins-official/plugin/android-cli-plugin",
           "antigravity-plugins-official/plugin/firebase",
-          "antigravity-plugins-official/plugin/science",
           "antigravity-plugins-official/plugin/google-antigravity-sdk",
           "antigravity-plugins-official/plugin/google-developer-knowledge",
           "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
@@ -351,51 +269,6 @@
   },
   "bundles": {},
   "details": {
-    "antigravity-plugins-official/plugin/agy-video-studio": {
-      "customization": {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/agy-video-studio",
-        "displayName": "AGY Video Studio",
-        "description": "Universal native ARM64 Android video studio: 16:9 YouTube, Vlogs, Split-Screen Podcasts, 9:16 TikTok/Reels & 60fps Keynote trailers via GPU h264_mediacodec, neural ES/EN/PT voiceover, rootless CapCut drafts & Shizuku.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/agy-video-studio.zip?v=2.1.3",
-            "sha256": "21cca780d8f662db254a5dbf787ad2c7d10bba21218544029d0533f886bc3ad2"
-          }
-        },
-        "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg",
-        "version": "2.1.3",
-        "_androidNative": true
-      },
-      "plugin": {
-        "name": "agy-video-studio",
-        "displayName": "AGY Video Studio",
-        "version": "2.1.3",
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg",
-        "description": "Universal native ARM64 Android video studio: 16:9 YouTube, Vlogs, Split-Screen Podcasts, 9:16 TikTok/Reels & 60fps Keynote trailers via GPU h264_mediacodec, neural ES/EN/PT voiceover, rootless CapCut drafts & Shizuku.",
-        "readme": "# AGY Video Studio v2.1.3 — Estudio Universal de Video para Antigravity Android\n\n**`agy-video-studio` (`v2.1.3`)** es un plugin MCP **100 % independiente y todo-terreno** diseñado para **Antigravity for Android (ARM64 Bionic + Shizuku `rish`)** (y compatible con PC). Sirve para editar **cualquier tipo de video y cualquier formato**.\n\n---\n\n## ¿Qué tipos de video puedes crear y editar?\n\n| Tipo de Video | Formato(s) | Herramienta Principal | Funciones Destacadas |\n| :--- | :--- | :--- | :--- |\n| **YouTube Horizontal, Cursos y Tutoriales** | `16:9` (`1920×1080`) | `video_universal_edit` | Cámara flotante *Facecam* (`pip_corner`), plecas de nombre (`lower_thirds`), transiciones `xfade`, mezcla de fotos + clips y música con *ducking* bajo tu voz real. |\n| **Vlogs de Cámara, Viajes y Cine** | `16:9`, `9:16`, `4:5`, `21:9` | `video_universal_edit` | Etalonaje de color (`cinematic_teal_orange`, `warm_vlog`, `moody_matte`, `bw_film`), subtítulos de cine (`cinema_yellow`) y limpieza de micrófono (`enhance_speech`). |\n| **Podcasts, Entrevistas y Gaming** | `9:16` o `16:9` | `video_universal_edit` + `video_smart_autocut` | Pantalla dividida 50/50 (`split_vertical`), eliminación automática de silencios (`silencedetect`) y mejora de voz de estudio (`podcast_voice_enhance`). |\n| **Canales *Faceless* / Documentales / Historias** | `16:9` o `9:16` | `audio_studio_generate` + `video_universal_edit` | Voz neuronal (`ES`/`EN`/`PT`) sincronizada al milisegundo + música `cinematic_epic` o `lofi_vlog` sin copyright + fotos con *Ken Burns*. |\n| **TikToks, Reels y Shorts Virales** | `9:16` (`1080×1920`) | `video_render_viral_tiktok` / `video_universal_edit` | *Zoom punches*, *speed-ramps*, encuadre `blurred_bg` (para pasar clips `16:9` a `9:16`) y subtítulos animados `Outfit Bold`. |\n| **Tráilers de Apps y Presentaciones** | `9:16` y `16:9` | `video_render_keynote_trailer` | Marcos en titanio cepillado, degradados ópticos estilo Google Gemini y lupas flotantes (`pip_crop`) sin usar navegador. |\n| **Utilidades Rápidas del Día a Día** | Todos | `video_utility_ops` | Compresión exacta en MB para WhatsApp/Discord (`compress_social`), miniaturas con título para YouTube (`cover_thumbnail`), extracción MP3/WAV y GIFs. |\n| **Proyectos Editables en CapCut Android** | `16:9`, `9:16`, `1:1`, `4:5` | `capcut_export_draft` | Inyección multipista **sin root** en CapCut Mobile vía Shizuku conservando el `draft_id` de SQLite. |\n\n---\n\n## Las 14 Herramientas MCP Incluidas\n\n1. `video_environment_status`: Diagnóstico de ARM64, GPU `h264_mediacodec`, fuentes offline, Shizuku y apps instaladas.\n2. `video_probe_and_scenes`: Detección rápida de escenas (`scdet`), silencios (`silencedetect`) y pausas congeladas (`freezedetect`).\n3. `video_smart_autocut`: Recorte automático de silencios de voz o pantallas muertas.\n4. `video_universal_edit`: Editor multipropósito (`16:9`, `9:16`, `1:1`, `4:5`, `source`) con transiciones `xfade`, color grading, *Split-Screen*, *Facecam PiP*, *lower-thirds* y audio de cámara conservado.\n5. `video_utility_ops`: Limpieza de micrófono a `-16 LUFS`, compresión para WhatsApp/redes, portadas/miniaturas con texto, extracción de audio y GIFs.\n6. `audio_studio_generate`: Locución neuronal (`ES`/`EN`/`PT`) + subtítulos exactos + 5 estilos musicales libres de copyright (`lofi_vlog`, `cinematic_epic`, `gemini_keynote`, `deep_tech_pulse`, `minimal_pad`).\n7. `video_render_keynote_trailer`: Motor de presentaciones estilo Google/Apple (`9:16` vertical y `16:9` horizontal a 2 columnas).\n8. `video_render_viral_tiktok`: Renderizador rápido de formato corto con *zoom punches* y subtítulos `.ass`.\n9. `capcut_android_list_drafts`: Lista proyectos existentes de CapCut Android vía Shizuku (`rish`) o PC.\n10. `capcut_export_draft`: Inyección multipista sin root en CapCut Android (`16:9`, `9:16`, `1:1`, `4:5`).\n11. `android_screen_record`: Grabación por hardware (`start` en segundo plano / `stop` limpio con `SIGINT` / `timed`).\n12. `android_ui_inspect`: Lectura en vivo de botones y coordenadas en pantalla vía `uiautomator`.\n13. `android_ui_action`: Toques autónomos (`tap`, `tap_text`, `swipe`, `text`, `keyevent`, `launch_app`).\n14. `android_media_and_intent`: Refresco inmediato en Galería (`MediaStore`) y apertura directa en TikTok, YouTube, Instagram, VN o CapCut.\n\n---\n\n## Instalación y Activación en Antigravity for Android\n\n1. Instala **AGY Video Studio** con un toque desde **Customizations &rarr; Marketplace &rarr; Built for Android**.\n2. Ejecuta una sola vez el asistente de dependencias ARM64 en el chat o en la terminal:\n\n```sh\nagy-video-setup\n```\n",
-        "skills": [
-          {
-            "name": "agy-video-studio",
-            "description": "Universal native Android ARM64 video production studio (v2.1.3): 16:9 YouTube, Vlogs, Split-Screen Podcasts, Facecam PiP, 9:16 Reels/TikTok & 60fps Keynote trailers with GPU h264_mediacodec, neural voice/music, rootless CapCut drafts & Shizuku."
-          }
-        ],
-        "mcpServers": [
-          {
-            "serverName": "agy-video-studio",
-            "originalServerName": "agy-video-studio",
-            "pluginName": "agy-video-studio",
-            "pluginVersion": "2.1.3"
-          }
-        ],
-        "suggestedPrompts": [
-          "Run agy-video-setup and check my phone's GPU h264_mediacodec & Shizuku status",
-          "Create a 60fps 9:16 TikTok/Reels trailer with neural Spanish voiceover and background music",
-          "Auto-cut silences from my camera vlog in /sdcard/DCIM and export an editable CapCut draft"
-        ]
-      }
-    },
     "antigravity-plugins-official/plugin/craft-anything": {
       "customization": {
         "marketplace": "antigravity-plugins-official",
@@ -404,12 +277,12 @@
         "description": "302 native ARM64 Rust MCP tools for static software inspection, multi-format binary analysis (ELF, PE, Mach-O, APK/DEX, .NET, WASM, Electron/JS), clean-room rebuilding, and on-demand Android ARM64 Ghidra 12.1.4 decompilation.",
         "source": {
           "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.4.0-r8",
+            "url": "asset:plugins/craft-anything.zip",
             "sha256": "edd15151e2f4139f7b29fff2fefa87f3458234c6d688596fc08d8093e767603f"
           }
         },
         "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "logo": "craft-anything-logo.svg",
         "version": "0.4.0-r8",
         "_androidNative": true
       },
@@ -417,7 +290,7 @@
         "name": "craft-anything",
         "displayName": "Craft Anything + Ghidra",
         "version": "0.4.0-r8",
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "logo": "craft-anything-logo.svg",
         "description": "302 native ARM64 Rust MCP tools for static software inspection, multi-format binary analysis (ELF, PE, Mach-O, APK/DEX, .NET, WASM, Electron/JS), clean-room rebuilding, and on-demand Android ARM64 Ghidra 12.1.4 decompilation.",
         "readme": "# Craft Anything + Ghidra 12.1.4 (Android ARM64)\n\nPlugin nativo oficial para **Antigravity for Android (`aarch64-linux-android`)** que integra el motor completo de **Craft Anything** (**302 herramientas MCP** compiladas en Rust para Bionic ARM64) junto con los binarios nativos **ARM64 de Ghidra 12.1.4** (`decompile` y `sleigh`) e instalador inteligente bajo demanda.\n\n> [!TIP]\n> **¿Cómo funciona al instalarlo?**\n> 1. **Nivel 1 — Motor Rápido en Rust (Activo al instante, 0 descargas extra):** En cuanto instalas este plugin desde la tienda, queda habilitado automáticamente con las **302 herramientas MCP** y su desensamblador/decompilador pseudo-C integrado (`<50 MB` de RAM, sin Java).\n> 2. **Nivel 2 — Superpotencia Ghidra 12.1.4 Nativo ARM64 (Bajo demanda):** Cuando quieras análisis profundo de tipos C++/vtables, grafos globales de referencias cruzadas (`xrefs`) o ejecutar `analyzeHeadless`, simplemente escríbele al asistente en el chat: **«Instala Ghidra»** (o ejecuta `craft-ghidra-setup` en la terminal).\n\n---\n\n## Qué incluye este plugin\n\n| Componente | Descripción |\n| :--- | :--- |\n| **`craft-anything` MCP Server** | Binario nativo `craft-anything-cli` (`aarch64-linux-android`, PIE, 16 KB page-aligned) ejecutándose en modo `--deep mcp --all-tools` con **302 herramientas**. |\n| **Ghidra 12.1.4 ARM64 Binaries** | Binarios nativos Bionic ARM64 `decompile` y `sleigh` precompilados con Android NDK e inyectados automáticamente. |\n| **`craft-ghidra-setup`** | Comando automático de 1 paso para descargar e instalar bajo demanda **OpenJDK 21 + Ghidra 12.1.4 Public** (~450 MB) usando `pkg`, verificando SHA-256 y eliminando el `.zip` al instante. |\n| **3 Skills Especializados** | `craft-anything` (investigación basada en evidencia), `craft-rebuild` (estudio, portado y reconstrucción Clean-Room / Deep), y `ghidra-arm64` (descompilación nativa en Android). |\n| **Reglas (`rules/AGENTS.md`)** | Contexto automático de rutas Android (`$HOME`, `$PREFIX`, directorios temporales sin puntos para Ghidra), recomendación proactiva de Ghidra y buenas prácticas de memoria en móvil. |\n\n---\n\n## Niveles de Potencia\n\n### 1. Inspección multi-formato inmediata (sin requerir Java/Ghidra)\n- Ejecutables y librerías nativas **ELF (`.so`), PE (`.exe`/`.dll`), Mach-O** (desensamblador y pseudo-C integrado en Rust).\n- Paquetes **Android APK / DEX / AAB**, manifiestos, recursos y tablas de símbolos JNI.\n- Aplicaciones **Electron (`.asar`)**, bundles JavaScript/TypeScript y mapas de módulos (`js_app_map`).\n- Ensamblados **.NET / CIL**, módulos **WebAssembly (WASM)**, binarios Go y motores de videojuegos (Unity, Godot, Unreal, GameMaker, RPG Maker).\n\n### 2. Descompilación profunda con Ghidra 12.1.4 ARM64 (bajo demanda)\n- Desbloquea el decompilador C/C++ oficial de Ghidra (NSA), recuperación avanzada de structs/`vtables` C++, análisis global de referencias cruzadas y `analyzeHeadless`.\n- Pídele al agente en el chat **«Instala Ghidra»** o ejecuta una sola vez:\n  ```sh\n  craft-ghidra-setup\n  ```\n- El servidor MCP detectará automáticamente `$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC` y usará los binarios nativos ARM64 `decompile` y `sleigh` sin necesidad de reiniciar la app.\n\n### 3. Portado y reconstrucción de software (`craft-rebuild`)\n- Estudio de arquitectura, inventario de assets/rutas, registro de hipótesis/hallazgos con IDs de evidencia (`ev_...`) y reconstrucción paso a paso hacia Android (Kotlin/Compose, NDK/SDL), Web (React/Vite) o Rust.\n",
         "skills": [
@@ -690,122 +563,6 @@
         "displayName": "Gemini API"
       }
     },
-    "antigravity-plugins-official/plugin/chrome-devtools-plugin": {
-      "customization": {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
-        "displayName": "Chrome DevTools",
-        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/chrome-devtools-plugin/chrome-devtools-plugin.zip?v=2.0.0",
-            "sha256": "055c7a64d5234d9dc5ed66d2c3ad3da819429ba66d543284d7ed318e04aaa36c"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
-        "version": "2.0.0-android",
-        "_androidNative": true
-      },
-      "plugin": {
-        "name": "chrome-devtools-plugin",
-        "skills": [
-          {
-            "name": "a11y-debugging",
-            "description": "Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast."
-          },
-          {
-            "name": "chrome-devtools",
-            "description": "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration)."
-          },
-          {
-            "name": "debug-optimize-lcp",
-            "description": "Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP tools. Use this skill whenever the user asks about LCP performance, slow page loads, Core Web Vitals optimization, or wants to understand why their page's main content takes too long to appear. Also use when the user mentions \"largest contentful paint\", \"page load speed\", \"CWV\", or wants to improve how fast their hero image or main content renders."
-          },
-          {
-            "name": "memory-leak-debugging",
-            "description": "Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to analyze heapsnapshots or run memory leak detection tools like memlab."
-          },
-          {
-            "name": "troubleshooting",
-            "description": "Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails."
-          },
-          {
-            "name": "cookie-debugging",
-            "description": "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance."
-          }
-        ],
-        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
-        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
-        "version": "2.0.0-android",
-        "displayName": "Chrome DevTools",
-        "mcpServers": [
-          {
-            "serverName": "chrome-devtools",
-            "originalServerName": "chrome-devtools",
-            "pluginName": "chrome-devtools-plugin",
-            "pluginVersion": "2.0.0-android"
-          },
-          {
-            "serverName": "live-browser",
-            "originalServerName": "live-browser",
-            "pluginName": "chrome-devtools-plugin",
-            "pluginVersion": "2.0.0-android"
-          }
-        ],
-        "readme": "# Chrome DevTools + Live Browser (`v2.0.0-android`)\n\nOfficial **Chrome DevTools MCP** adapted for **Antigravity for Android (ARM64)**, now upgraded with an interactive **Live Browser** MCP App panel directly inside Antigravity's side pane (`Overview / + → Live Browser`) and sidebar — with **0 MB** added to the base APK.\n\n## What's Included\n\n- **Interactive Live Browser Panel (`live-browser` MCP App):** Watch the agent navigate in real time, browse `localhost` and local LAN/router pages (`192.168.x.x`), switch tabs, toggle Mobile/Desktop viewports, and take over anytime via touch click, swipe-scroll, and keyboard input to sign in or complete CAPTCHAs.\n- **Shared Loopback CDP Session (`127.0.0.1:9222`):** Both `chrome-devtools` and `live-browser` attach to the exact same local ARM64 Chromium instance and persistent profile (stored privately under `plugin_data/`), keeping cookies, logins, and tabs 100% synchronized.\n- **Full Chrome DevTools MCP Toolset + 6 Official Skills:** DOM snapshots, network/cookie inspection, Core Web Vitals (LCP), accessibility auditing, memory leak debugging, and troubleshooting.\n\n## One-Time Setup (On Demand)\n\nInstall ARM64 Node.js and Chromium once inside Antigravity's terminal:\n\n```bash\npkg update && pkg install nodejs chromium\n```\n\nThen open **Live Browser** from the side pane `+` menu or ask the agent to call `open_live_browser`.\n",
-        "suggestedPrompts": [
-          "Open the Live Browser panel and navigate to http://localhost:3000 so I can watch and interact live",
-          "Open my router admin page (http://192.168.1.1) in Live Browser so I can sign in and inspect it together",
-          "Audit the active page in Chrome DevTools for Core Web Vitals (LCP), console errors, and accessibility issues"
-        ]
-      }
-    },
-    "antigravity-plugins-official/plugin/android-cli-plugin": {
-      "customization": {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/android-cli-plugin",
-        "displayName": "Android CLI",
-        "description": "On-device Android CLI (`android` bridge + Shizuku `rish`), official skills & Android Knowledge Base adapted for ARM64.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625373",
-            "sha256": "527eb08becc331084b3d314d807910167edde3d9167b8323def853a3ef626e7e"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
-        "version": "1.0.16625373-android",
-        "_androidNative": true
-      },
-      "plugin": {
-        "name": "android-cli-plugin",
-        "skills": [
-          {
-            "name": "android-cli",
-            "description": "Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, run Android apps on devices, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, look up official Android documentation, and discover and install official Android skills."
-          },
-          {
-            "name": "android-device-hub",
-            "description": "Instructions for working with Android devices, screen mirroring, and inspecting UI layouts via android layout, android screen, and Shizuku rish."
-          },
-          {
-            "name": "compose-preview",
-            "description": "Instructions for rendering and reviewing Jetpack Compose @Preview functions."
-          }
-        ],
-        "description": "Core tools and knowledge required to develop for Android.",
-        "readme": "<p align=\"center\">\n  <img src=\"assets/logo.png\" alt=\"Android CLI Logo\" width=\"180\" />\n</p>\n\n# Android CLI\n\n**Android CLI** is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.\n\nWhether you are scaffolding a new app, launching virtual devices, running fast incremental builds, inspecting live device layouts, or evaluating user journeys, the Android CLI streamlines development directly from your workspace.\n\n---\n\n## 🚀 Key Capabilities\n\n### 🛠️ Project Scaffolding\n- Initialize modern Android projects from official templates using `android create`.\n- Pre-configured with the latest Android Gradle Plugin (AGP), Jetpack Compose, and best practices.\n- Print environment information including SDK location, connected devices, and configuration variables using `android info` (use specific fields to narrow the output).\n\n### 📱 Device & Emulator Management\n- Inspect, create, and launch Android Virtual Devices (AVDs) directly from the terminal with `android emulator`.\n- Deploy and launch applications with fast delta installs using `android run`.\n\n### 🧠 Agent Skills Management\n- The `android skills` command provides an official way to discover, install, update, and manage recommended skills.\n- Skills installed using this command aren't removed if the Android plugin for Antigravity is uninstalled.\n\n### 🔍 UI Layout Inspection & Screen Analysis\n- Extract the live application layout tree in structured JSON using `android layout`.\n- Inspect UI hierarchies, interactive bounds, accessibility attributes, and focus states.\n- Capture device screenshots and resolve visual coordinates for automated interactions using `android screen`.\n\n### 🧪 Journey Testing\n- Test end-to-end user flows with Journey tests defined using natural language, using `android layout` and visual verification.\n- Output structured Markdown reports detailing pass/fail statuses, ADB interaction commands, and verification screenshots.\n\n### 📚 Official Android Knowledge Base\n- Search authoritative, up-to-date Android developer documentation directly from the CLI via `android docs search \"<query>\"`.\n- Fetch full articles and migration guides using `android docs fetch kb://...`.\n\n### 🖥️ Device Hub & Compose Preview Panes\n- **Android Device Hub**: list, start, stop, create, and remove Android Virtual Devices, and mirror and control emulators and physical devices connected to adb, in a side pane.\n- **Android Compose Preview**: render Jetpack Compose `@Preview` functions with `android preview` and review the results in a side pane.\n- Both panes are served by the Android CLI (`android sidecar run <name>`), which downloads their implementation on first use.\n\n---\n\n## 📦 On-Device Android ARM64 Setup (Antigravity for Android)\n\nOn **Antigravity for Android (`aarch64`)**, the native on-device `android` CLI bridge is **bundled and pre-installed automatically** at `$HOME/runtime/bin/android` — no external desktop installer is needed.\n\n1. Enable **Shizuku** on your Android device (via Wireless Debugging) whenever you want live UI inspection, screenshots, or silent APK installs.\n2. Verify connection status from the Antigravity terminal or chat:\n   ```bash\n   android --version\n   android status\n   ```\n\n> [!IMPORTANT]\n> Do **not** run desktop `linux_x86_64/install.sh` scripts on Android Bionic ARM64 devices; use the bundled `android` bridge + `rish` directly.\n\n---\n\n## 💡 Starter Prompts\n\nOnce enabled, try asking your agent:\n\n1. **Creating a new Android project**:\n   > *\"Create a new Android project called MyFirstApp using the empty-activity template\"*\n\n2. **Running on a device**:\n   > *\"Run my app on a Samsung Galaxy Ultra device.\"*\n\n3. **Testing & Play readiness**:\n   > *\"Test my app and make sure that it's ready to publish to Google Play.\"*\n\n---\n\n## 📖 Command Reference\n\n| Command | Description |\n| :--- | :--- |\n| `android create` | Initialize a new Android project from available templates. |\n| `android describe` | Generate descriptive build target and artifact metadata for a project. |\n| `android run` | Build, deploy, and launch an application on a connected device or emulator. |\n| `android layout` | Returns the active UI layout tree in JSON format (supports `--pretty` and `--diff`). |\n| `android screen` | Commands to view, capture, and target UI elements visually on device. |\n| `android emulator` | Create, start, stop, and list Android Virtual Devices (AVDs). |\n| `android sdk` | Manage Android SDK packages, platforms, and build tools. |\n| `android docs` | Search and fetch documentation from the official Android Knowledge Base. |\n| `android info` | Print environment information including SDK location, connected devices, and configuration variables. Use specific fields to narrow the output. |\n| `android init` | Initialize the environment and install default Android CLI agent skills (skills that are installed aren't removed if the Android plugin for Antigravity is uninstalled). |\n| `android skills` | Manage Android CLI skills (search, add, remove, list, update). Skills that are installed aren't removed if the Android plugin for Antigravity is uninstalled. |\n| `android update` | Update the Android CLI to the latest version. |\n\n---\n\nFor more documentation, visit [developer.android.com/tools/agents/android-cli](https://developer.android.com/tools/agents/android-cli).\n",
-        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
-        "version": "1.0.16625373-android",
-        "suggestedPrompts": [
-          "Create a new Android project called MyFirstApp using the empty-activity template",
-          "Run my app on a Samsung Galaxy Ultra device.",
-          "Test my app and make sure that it's ready to publish to Google Play."
-        ],
-        "displayName": "Android CLI"
-      }
-    },
     "antigravity-plugins-official/plugin/firebase": {
       "customization": {
         "marketplace": "antigravity-plugins-official",
@@ -1036,213 +793,6 @@
           "Write and audit Firestore security rules for my data model"
         ],
         "displayName": "Firebase"
-      }
-    },
-    "antigravity-plugins-official/plugin/science": {
-      "customization": {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/science",
-        "displayName": "Science",
-        "description": "Curated collection of agent skills for science tasks.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/science/science.zip?v=1.3.2",
-            "sha256": "72377c4da2b6d7951bd063ac6491440f5111320d8aaf85feb9c1f685589fcac8"
-          }
-        },
-        "plugin": {},
-        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
-        "version": "1.3.2-android",
-        "_androidNative": true
-      },
-      "plugin": {
-        "name": "science",
-        "skills": [
-          {
-            "name": "alphafold-database-fetch-and-analyze",
-            "description": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first."
-          },
-          {
-            "name": "alphagenome-atlas-website-links",
-            "description": "Constructs deep-links and URLs for the AlphaGenome Atlas website. Supports generating single-variant exploration links (1-based chr:pos:ref>alt), genomic locus views (1-based closed chr:start-end), candidate summary tables, and AlphaGenome reference vs. alternate predictions. Use whenever visualizing, exploring, charting, or linking genetic variants and genomic loci on the AlphaGenome Atlas, or when asked to inspect, view, or link predictions for a genomic variant."
-          },
-          {
-            "name": "alphagenome-single-variant-analysis",
-            "description": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical significance, disease associations, functional effects, gene expression changes, splicing disruption, or regulatory effects in promoters and enhancers. Also use for resolving biological terms to tissue/cell-type ontologies (UBERON/CL) or analyzing variants in chr:pos:ref>alt format."
-          },
-          {
-            "name": "alphagenome-variant-impact-score",
-            "description": "Score, annotate, and analyze the functional impact of genetic variants using AlphaGenome Variant Impact (AVI) scores. Query variants in chr:pos:ref>alt format, annotate VCF/tabular callsets, perform saturation mutagenesis window scans (1-based closed chr:start-end), and extract GENCODE v46 GTF gene/exon/junction coordinates all via the AlphaGenome Atlas API."
-          },
-          {
-            "name": "biomolecular-structure-viewer",
-            "description": "Interactive 3D biomolecular structure viewer via Mol*. Renders 3D molecular structures from local workspace files (.cif, .mmcif, .pdb) or conversation artifacts, and manages user 3D annotations and highlighted residues. Use when the user asks to visualise a protein or nucleic acid, display a 3D structure, or asks about 3D biomolecular structure annotations and highlighted residues."
-          },
-          {
-            "name": "chembl-database",
-            "description": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches."
-          },
-          {
-            "name": "clinical-trials-database",
-            "description": "Query ClinicalTrials.gov via APIv2. Use when you want to search for trials by condition, drug, location, status, or phase; retrieve trial details by NCT ID; check eligibility/inclusion criteria; count trials across conditions or time periods; identify a sponsor's trial portfolio; find recruiting trials for patient matching."
-          },
-          {
-            "name": "clinvar-database",
-            "description": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants."
-          },
-          {
-            "name": "credentials",
-            "description": "Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol."
-          },
-          {
-            "name": "dbsnp-database",
-            "description": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical significance, allele frequencies, and genomic coordinates (GRCh38)."
-          },
-          {
-            "name": "embl-ebi-ols",
-            "description": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, children, ancestors), look up properties and individuals, get autocomplete suggestions, or access ontology metadata and statistics."
-          },
-          {
-            "name": "encode-ccres-database",
-            "description": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimental data across human cell types."
-          },
-          {
-            "name": "ensembl-database",
-            "description": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence database and variant effect prediction tool."
-          },
-          {
-            "name": "foldseek-structural-search",
-            "description": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar proteins. Do NOT use if the user only provides a protein sequence, gene name, or UniProt ID."
-          },
-          {
-            "name": "gnomad-database",
-            "description": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or gene, or querying structural variants. Don't use for analyzing individual patient genomes, tracking somatic mutations in cancer (use COSMIC), or requesting raw sequencing reads (use ENA)."
-          },
-          {
-            "name": "gtex-database",
-            "description": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites."
-          },
-          {
-            "name": "human-protein-atlas-database",
-            "description": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA)."
-          },
-          {
-            "name": "interpro-database",
-            "description": "Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. InterPro combines 14 databases (e.g., Pfam, CDD) into one searchable resource. InterPro-N significantly expands annotation and sequence coverage with deep learning. Includes domain architecture (IDA) search."
-          },
-          {
-            "name": "jaspar-database",
-            "description": "Query the JASPAR database for Transcription Factor (TF) binding profiles. Use when retrieving Position Frequency Matrices (PFMs) or Position Weight Matrices (PWMs) for specific TFs, resolving gene symbols to JASPAR Matrix IDs, or getting TF metadata. Supports multiple output formats (MEME, TRANSFAC, PFM, JASPAR, YAML)."
-          },
-          {
-            "name": "literature-search-arxiv",
-            "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs."
-          },
-          {
-            "name": "literature-search-biorxiv",
-            "description": "Browse, filter, and download life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narrow (1-4 weeks) with a category to prevent timeouts."
-          },
-          {
-            "name": "literature-search-europepmc",
-            "description": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography."
-          },
-          {
-            "name": "literature-search-openalex",
-            "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups."
-          },
-          {
-            "name": "ncbi-sequence-fetch",
-            "description": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use when you need to fetch biological sequences by accession, gene name, locus tag, PubMed ID, or patent number."
-          },
-          {
-            "name": "openfda-database",
-            "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints."
-          },
-          {
-            "name": "opentargets-database",
-            "description": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification."
-          },
-          {
-            "name": "pdb-database",
-            "description": "Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). Supports searching by sequence similarity, structure similarity, chemical and other attributes. Also use to get metadata about biomolecular structure experiments."
-          },
-          {
-            "name": "predictingthepast",
-            "description": "Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) / Ithaca (Ancient Greek). Use when asked to \"restore\", \"attribute\", \"date\", \"contextualize\", \"find parallels\", \"where was it written\", \"when was it written\", \"embed\", or \"analyze\" an ancient text, inscription, or epigraphic document, or when the user mentions \"Aeneas\", or \"Ithaca\"."
-          },
-          {
-            "name": "protein-sequence-msa",
-            "description": "Performs multiple sequence alignment of proteins with EBI Clustal Omega. Use when you need to align multiple sequences to assess similarity, domain conservation, or key residue conservation. Supports up to 4000 sequences and a maximum file size of 4 MB. Do not use to search for homologous proteins in a database (use MMseqs2, BLAST), align non-protein sequences (DNA, RNA), perform structural alignment (use Foldseek, PyMOL), or if you only have a single sequence."
-          },
-          {
-            "name": "protein-sequence-similarity-search",
-            "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity."
-          },
-          {
-            "name": "pubchem-database",
-            "description": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule."
-          },
-          {
-            "name": "pubmed-database",
-            "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs."
-          },
-          {
-            "name": "pymol",
-            "description": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site residues, color by B-factor/pLDDT, or analyze protein-ligand interactions. Do not use for docking, molecular dynamics, or sequence-only analysis."
-          },
-          {
-            "name": "quickgo-database",
-            "description": "Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. Use this when you need to map genes to biological processes, molecular functions, or cellular components, find genes associated with a specific pathway/GO term, or explore the Gene Ontology hierarchy. Do not use for querying drug targets (use OpenTargets) or mechanistic signaling pathway diagrams (use KEGG)."
-          },
-          {
-            "name": "reactome-database",
-            "description": "Query the Reactome database (Analysis and Content Services). Use when the user asks about pathway analysis, gene list enrichment, retrieving results by token, finding unmapped or not-found identifiers, mapping identifiers, reaction participants (inputs, outputs), pathway hierarchy (including top-level pathways), diagram export, cross-reference mapping, or searching the knowledgebase."
-          },
-          {
-            "name": "string-database",
-            "description": "Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. Use when the user asks about interactions between specific proteins, interaction evidence, confidence scores, protein interaction partners, or pathway enrichments."
-          },
-          {
-            "name": "ucsc-conservation-and-tfbs",
-            "description": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF regulators across major projects (ENCODE, JASPAR, ReMap)."
-          },
-          {
-            "name": "unibind-database",
-            "description": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don't use to query specific intervals, locations, genes, motif models or expression data."
-          },
-          {
-            "name": "uniprot-database",
-            "description": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks)."
-          },
-          {
-            "name": "uv",
-            "description": "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite."
-          },
-          {
-            "name": "workflow-skill-creator",
-            "description": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that)."
-          }
-        ],
-        "rules": [
-          {
-            "title": "AGENTS.md",
-            "metadata": {
-              "tags": [
-                "plugin_rule"
-              ]
-            },
-            "source": "CORTEX_MEMORY_SOURCE_USER",
-            "textMemory": {
-              "content": "# Science Visualization Priority Rules (Android ARM64 & Cross-Platform)\n\nFor scientific and biomolecular visualization tasks:\n\n1. **On Antigravity for Android (standalone mode without desktop Electron sidecars):**\n   - Prefer **Generative UI** (`generative_ui` interactive HTML/SVG/3Dmol.js/Chart.js widgets rendered inline or as artifacts) and/or high-resolution Python plots (`matplotlib`, `seaborn`, `rdkit`, `pymol`) embedded in the response or artifacts.\n   - Do **not** emit `sidecar://` links unless a science viewer sidecar MCP server is actively registered in `<mcp_servers>`.\n\n2. **When a viewer sidecar MCP server IS registered (Desktop):**\n   - Prefer the interactive sidecar viewer (e.g. Biomolecular Structure Viewer) and include its `sidecar://` pill link in the chat response.\n"
-            },
-            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
-          }
-        ],
-        "description": "Curated collection of agent skills for science tasks.",
-        "readme": "![Science Plugin: scientific tools for your agent](https://www.gstatic.com/antigravity/buildWithGoogle/science/banner.png)\n\n# Science Plugin\n\nA collection of extensions (e.g. skills) for scientific research tasks, spanning\ngenomics, structural biology, cheminformatics, scientific literature, and more.\n\nEach extension provides structured instructions, scripts, and resources that\nextend Antigravity's capabilities for specialized scientific tasks.\n\n## Usage\n\n### Prerequisites\n\nWe use the `uv` package manager to handle dependencies. The first time you\ntrigger an extension in the Science Plugin, the agent will ask for approval to\ninstall `uv`, and then proceed to respond to your scientific query / task. We\nrecommend restarting Antigravity after this first time installation.\n\nSome skills, such as AlphaGenome and OpenAlex, require an API key to function.\nOthers, such as ClinVar, benefit from an API key to unlock higher rate limits\nbut are still functional without one. The agent should prompt you to obtain the\nAPI key and guide you through writing in the correct location. However, if you\nwould rather do this yourself, you can run a command like this in your terminal:\n`echo \"ALPHAGENOME_API_KEY=your_actual_api_key\" >> ~/.env`\n\n### Customizing or creating extensions\n\nIf you want to customize an existing extension or create a new extension of your\nown, you should **not** modify the files inside the Science Plugin installation\ndirectory, as your changes will be overwritten whenever the Science Plugin is\nupdated. Instead, place your custom or modified extensions elsewhere, e.g.\nskills can be placed in your personal skills directory:\n\n```\n~/.gemini/config/skills/\n```\n\n## Learn More\n\nYou can find examples of Science Plugin use cases, including demos, at\n[antigravity.google/use-cases/science](https://antigravity.google/use-cases/science).\n\n## Licensing & Disclaimer\n\nCopyright 2026 Google LLC\n\nAll software is licensed under the Apache License, Version 2.0 (Apache 2.0); you\nmay not use this file except in compliance with the Apache 2.0 license. You may\nobtain a copy of the Apache 2.0 license at:\nhttps://www.apache.org/licenses/LICENSE-2.0\n\nAs set out in the attached file\n‘[Skill Licences and Terms of Use](SKILL_LICENSES.md)’ certain third party data\nsources referenced within individual Skill files have their own applicable\nlicenses and/or terms of use. See the\n‘[Skill Licences and Terms of Use](SKILL_LICENSES.md)’ file for more\ninformation. You are responsible for ensuring that your use of individual Skill\nfiles complies with any such applicable licenses/ terms of use.\n\nAll other materials are licensed under the Creative Commons Attribution 4.0\nInternational License (CC-BY). You may obtain a copy of the CC-BY license at:\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\nUnless required by applicable law or agreed to in writing, all software and\nmaterials distributed here under the Apache 2.0 or CC-BY licenses are\ndistributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,\neither express or implied. See the licenses for the specific language governing\npermissions and limitations under those licenses.\n",
-        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
-        "version": "1.3.2-android",
-        "displayName": "Science"
       }
     },
     "antigravity-plugins-official/plugin/google-antigravity-sdk": {
@@ -2158,51 +1708,6 @@
           "Search official Google Cloud documentation using Developer Knowledge and validate my gcloud CLI commands."
         ],
         "displayName": "Google Cloud Developer"
-      }
-    },
-    "antigravity-plugins-official/plugin/github": {
-      "customization": {
-        "marketplace": "antigravity-plugins-official",
-        "id": "antigravity-plugins-official/plugin/github",
-        "displayName": "GitHub",
-        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.1",
-            "sha256": "5637cc5f6f353c9cabbd5b4f51e06c64c5f7cdd8d8a2db7c0c7e3be2107cb183"
-          }
-        },
-        "plugin": {},
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
-        "version": "2.1.1-android",
-        "_androidNative": true
-      },
-      "plugin": {
-        "name": "github",
-        "displayName": "GitHub",
-        "version": "2.1.1-android",
-        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
-        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
-        "readme": "# GitHub (`v2.1.1-android`) — Servidor MCP Nativo ARM64 + Puente Git/OAuth para Android\n\nPlugin oficial nativo **ARM64 (`aarch64`)** para **Antigravity for Android** que ejecuta localmente el motor oficial **`github-mcp-server` (`v2.1.0`) con sus 91 herramientas MCP** sin requerir Docker, integrando además detección automática de sesión (`gh` / `.netrc` / PAT) y parches Bionic para `git` y `gh`.\n\n---\n\n## ¿Por qué este plugin nativo en Android?\n\nEn escritorio, la integración local de GitHub suele requerir **Docker** (`ghcr.io/github/github-mcp-server`), lo cual no puede ejecutarse en teléfonos Android sin root. Esta edición **`Built for Android`** incluye:\n\n| Componente | Descripción |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.1.0` ARM64)** | Binario nativo `aarch64` con los **21 toolsets activados (91 herramientas MCP)**: Repositorios, Ramas, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists y Proyectos. |\n| **Auto-Detección de Credenciales (`<2 ms`)** | `start-mcp.sh` detecta automáticamente tu sesión existente en `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token` o variables `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Comando)** | Instala `git` + `gh` si faltan, abre el login OAuth (`https://github.com/login/device`) directo en el navegador de Android vía `xdg-open` y configura `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH` y `~/.netrc` (`0600`) para que `git push` nunca falle por `/bin/sh` ni DNS. |\n| **Modo Zero-Day Siempre En Verde** | Si lo instalas en un teléfono nuevo sin cuenta vinculada, el servidor MCP arranca en `<1s` en verde y guía el inicio de sesión con `github_android_status`. |\n\n---\n\n## Activación Rápida\n\n1. Instálalo con un toque desde **Customizations &rarr; Marketplace &rarr; Built for Android &rarr; GitHub**.\n2. Si ya iniciaste sesión con `gh` en el dispositivo, **las 91 herramientas quedan activas al instante**.\n3. Si aún no has vinculado tu cuenta de GitHub, ejecuta una vez:\n\n```bash\ngithub-mcp-setup\n```\n",
-        "skills": [
-          {
-            "name": "github",
-            "description": "Native Android ARM64 GitHub MCP Server (v2.1.0, 91 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
-          }
-        ],
-        "mcpServers": [
-          {
-            "serverName": "github",
-            "originalServerName": "github",
-            "pluginName": "github",
-            "pluginVersion": "2.1.1-android"
-          }
-        ],
-        "suggestedPrompts": [
-          "List my GitHub repositories and open pull requests using the native GitHub MCP server",
-          "Run github-mcp-setup to link my GitHub account and configure Bionic git push on Android",
-          "Inspect the latest GitHub Actions workflow runs and failed job logs for my repository"
-        ]
       }
     }
   }

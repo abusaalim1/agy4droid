@@ -5,7 +5,6 @@ original), records before/after sha256 and writes ``runtime.manifest.json``.
 
 Groups (order matters for the manifest only; the byte ranges are disjoint):
 
-    eligibility  -> groups/gates
     seccomp      -> groups/syscalls
     resolv       -> groups/resolv
     auth         -> groups/auth
@@ -31,8 +30,9 @@ from . import hash as _hash
 from . import loader as _loader
 from . import manifest as _manifest
 
+# Agy4abu: the "eligibility" (gates) group was removed entirely — the
+# region/eligibility bypass patch no longer exists in this fork.
 GROUP_MODULES = [
-    ("eligibility", "gates"),
     ("seccomp", "syscalls"),
     ("userns", "userns"),
     ("resolv", "resolv"),
@@ -51,7 +51,7 @@ if PATCHES_DIR not in sys.path:
 
 
 def run_pipeline(target_path, verify=False, dry_run=False, allow_missing=False,
-                 manifest_path=None, write_manifest=True, skip_gates=False, log=print):
+                 manifest_path=None, write_manifest=True, log=print):
     if not os.path.exists(target_path):
         log("[runner] ERROR: target not found: %s" % target_path)
         return 1
@@ -65,13 +65,8 @@ def run_pipeline(target_path, verify=False, dry_run=False, allow_missing=False,
     version = _manifest.extract_core_version(blob)
     log("[runner] size=%d sha256=%s" % (size, sha_before))
     log("[runner] core version: %s" % version)
-    if skip_gates:
-        log("[runner] region gates bypass disabled (skipping eligibility group)")
-
-    active_groups = [
-        (gid, name) for gid, name in GROUP_MODULES
-        if not (skip_gates and gid == "eligibility")
-    ]
+    # Agy4abu: no eligibility group exists any more; every listed group runs.
+    active_groups = list(GROUP_MODULES)
 
     groups = []
     all_ok = True
@@ -155,7 +150,6 @@ def main(argv):
         verify="--verify" in rest,
         dry_run="--dry-run" in rest,
         allow_missing="--allow-missing" in rest,
-        skip_gates="--skip-gates" in rest or "--no-gates" in rest,
         manifest_path=manifest_path,
         write_manifest="--no-manifest" not in rest,
     )

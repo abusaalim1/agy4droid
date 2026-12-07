@@ -49,7 +49,6 @@ public class MainActivity extends Activity
         implements WebViewHost.Listener, AgyWebChromeClient.FileChooserCallback {
 
     private static final String TAG = "MainActivity";
-    public static final String EXTRA_APPLY_OTA_UPDATE = "com.agy.extra.APPLY_OTA_UPDATE";
     private static final int REQUEST_STORAGE = 100;
     private static final int REQUEST_FILE_CHOOSER = 1002;
     private static final int REQUEST_AUDIO_PERMISSION = 1003;
@@ -151,7 +150,6 @@ public class MainActivity extends Activity
         webViewHost = new WebViewHost(this, themeManager, oauthManager, androidBridge, this);
         webViewHost.setListener(this);
         com.agy.ui.webview.WebViewLifecycle.resumeTimers(webViewHost.getWebView());
-        com.agy.update.AppUpdateManager.getInstance(this).attachWebView(webViewHost.getWebView());
         com.agy.backup.BackupManager.getInstance(this).attachWebView(webViewHost.getWebView());
 
         rootLayout = new FrameLayout(this);
@@ -176,7 +174,6 @@ public class MainActivity extends Activity
         startCoreService();
 
         handler.postDelayed(pollServer, 30);
-        handleUpdateNotificationIntent(getIntent());
     }
 
     private void startCoreService() {
@@ -219,22 +216,10 @@ public class MainActivity extends Activity
     @Override
     public void onPageFinished(String url) {
         Log.i(TAG, "onPageFinished " + url);
-        com.agy.update.AppUpdateManager.getInstance(this).onWebViewPageFinished(getWebView());
     }
 
     public WebView getWebView() {
         return webViewHost != null ? webViewHost.getWebView() : null;
-    }
-
-    private void handleUpdateNotificationIntent(Intent intent) {
-        if (intent != null && intent.getBooleanExtra(EXTRA_APPLY_OTA_UPDATE, false)) {
-            String nonce = intent.getStringExtra(com.agy.update.AppUpdateManager.EXTRA_OTA_NONCE);
-            intent.removeExtra(EXTRA_APPLY_OTA_UPDATE);
-            intent.removeExtra(com.agy.update.AppUpdateManager.EXTRA_OTA_NONCE);
-            if (com.agy.update.AppUpdateManager.OTA_INTENT_NONCE.equals(nonce)) {
-                handler.postDelayed(() -> com.agy.update.AppUpdateManager.getInstance(this).applyUpdate(), 250);
-            }
-        }
     }
 
     /** Idempotent; called by AndroidBridge.onUiReady() on the main thread. */
@@ -346,7 +331,6 @@ public class MainActivity extends Activity
             androidBridge.setActivity(null);
         }
         WebView wv = getWebView();
-        com.agy.update.AppUpdateManager.getInstance(this).detachWebView(wv);
         com.agy.backup.BackupManager.getInstance(this).detachWebView(wv);
         AppLifecycle.destroy(handler);
         destroyWebViewQuietly(wv);
@@ -383,7 +367,6 @@ public class MainActivity extends Activity
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        handleUpdateNotificationIntent(intent);
     }
 
     @Override
@@ -432,8 +415,6 @@ public class MainActivity extends Activity
         handler.post(pollServer);
         if (webViewHost != null) {
             AppLifecycle.resume(webViewHost.getWebView());
-            com.agy.update.AppUpdateManager.getInstance(this)
-                    .onActivityResumed(this, webViewHost.getWebView());
         }
         refreshTheme();
         syncForegroundNotificationIfPermitted();

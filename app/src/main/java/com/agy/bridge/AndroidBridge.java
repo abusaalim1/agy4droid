@@ -286,38 +286,34 @@ public final class AndroidBridge {
 
     @JavascriptInterface
     public String getAppVersion() {
+        // Agy4abu: in-app OTA updater removed. Version comes from the package itself.
         try {
-            return com.agy.update.AppUpdateManager.getInstance(appContext).getInstalledVersion();
-        } catch (Throwable t) {
-            return com.agy.runtime.RuntimeConfig.CORE_VERSION;
+            android.content.pm.PackageInfo pi = appContext.getPackageManager()
+                    .getPackageInfo(appContext.getPackageName(), 0);
+            if (pi != null && pi.versionName != null && !pi.versionName.isEmpty()) {
+                return pi.versionName;
+            }
+        } catch (Throwable ignored) {
         }
+        return com.agy.runtime.RuntimeConfig.CORE_VERSION;
     }
 
     @JavascriptInterface
     public String getUpdateStateJson() {
-        try {
-            return com.agy.update.AppUpdateManager.getInstance(appContext).getStateJson();
-        } catch (Throwable t) {
-            return "{\"type\":\"idle\"}";
-        }
+        // Agy4abu: in-app OTA updater removed — updates are manual (install a new APK).
+        return "{\"type\":\"idle\"}";
     }
 
     @JavascriptInterface
     public void checkForAppUpdatesAuth(String authToken, boolean manual) {
+        // Agy4abu: in-app OTA updater removed — no-op.
         if (!isAuthorized(authToken)) return;
-        try {
-            com.agy.update.AppUpdateManager.getInstance(appContext).checkForUpdates(manual);
-        } catch (Throwable ignored) {
-        }
     }
 
     @JavascriptInterface
     public void applyAppUpdateAuth(String authToken) {
+        // Agy4abu: in-app OTA updater removed — no-op.
         if (!isAuthorized(authToken)) return;
-        try {
-            com.agy.update.AppUpdateManager.getInstance(appContext).applyUpdate();
-        } catch (Throwable ignored) {
-        }
     }
 
     @JavascriptInterface

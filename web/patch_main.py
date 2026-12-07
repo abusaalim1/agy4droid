@@ -31,20 +31,12 @@ LOADER_INIT_V3 = (
     'window.__agMpCatalogPromise=(async()=>{'
     'var base={featured:[],search:{customizations:[],groups:[]},details:{}};'
     'try{var r=await fetch("/marketplace_catalog.json");if(r.ok)base=await r.json()}catch(_e){}'
-    'try{var ac=typeof AbortController!=="undefined"?new AbortController:null,tid=ac?setTimeout(()=>ac.abort(),3500):null,'
-    'r2=await fetch("https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/catalog.json",ac?{signal:ac.signal}:void 0);'
-    'tid&&clearTimeout(tid);'
-    'if(r2.ok){var rem=await r2.json();if(rem&&typeof rem==="object"){'
-    'var rc=(rem.search&&rem.search.customizations)||[],bc=(base.search&&base.search.customizations)||[],rIds=new Set(rc.map(x=>x.id)),'
-    'mc=rc.map(x=>Object.assign({_androidNative:!0},x)).concat(bc.filter(x=>!rIds.has(x.id))),'
-    'rg2=(rem.search&&rem.search.groups)||[],bg=(base.search&&base.search.groups)||[],rgIds=new Set(rg2.map(x=>x.id)),'
-    'mg=rg2.concat(bg.filter(x=>!rgIds.has(x.id))),'
-    'bf=(base.featured||[]).filter(x=>x.id!=="android-featured-hero");'
-    'base={schema:1,featured:bf,search:{customizations:mc,groups:mg},details:Object.assign({},base.details||{},rem.details||{})}'
-    '}}}catch(_e2){}'
     'window.__agMpCatalog=base;return base})();'
     'return window.__agMpCatalogPromise})'
 )
+
+SNOW_SCRIPT = "\n/* Agy4abu seasonal snow — lightweight falling snowflakes on the welcome screen.\n   Subtle, premium, pointer-events:none (never blocks the input bar).\n   Toggle at runtime: window.__agyToggleSnow(false) turns it off. */\n(function(){\nif(window.__agySnowInit)return;window.__agySnowInit=true;\nwindow.__agySnowEnabled=true;\nwindow.__agyToggleSnow=function(on){window.__agySnowEnabled=!!on;};\nvar canvas=document.createElement('canvas');\ncanvas.id='agy-snow';\ncanvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0;transition:opacity 1.2s ease;';\nvar ctx=canvas.getContext('2d');\nvar flakes=[],raf=null,W=0,H=0,dpr=1,lastCheck=0,visible=false;\nfunction newFlake(anyY){return{x:Math.random()*W,y:anyY?Math.random()*H:-8,r:0.8+Math.random()*1.8,o:0.15+Math.random()*0.35,vy:0.25+Math.random()*0.55,sway:0.3+Math.random()*0.7,ph:Math.random()*Math.PI*2};}\nfunction resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';var n=Math.max(24,Math.min(70,Math.floor(W*H/26000)));flakes=[];for(var i=0;i<n;i++)flakes.push(newFlake(true));}\nfunction isWelcome(){try{return document.body&&document.body.innerText.indexOf('Welcome back')!==-1;}catch(e){return false;}}\nfunction tick(ts){\nif(!window.__agySnowEnabled||document.hidden){raf=null;return;}\nif(ts-lastCheck>900){lastCheck=ts;visible=isWelcome();canvas.style.opacity=visible?'1':'0';}\nif(visible){\nctx.clearRect(0,0,canvas.width,canvas.height);\nctx.fillStyle='#ffffff';\nfor(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.vy;f.ph+=0.008;f.x+=Math.sin(f.ph)*f.sway*0.35;if(f.y>H+8)flakes[i]=newFlake(false);ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x*dpr,f.y*dpr,f.r*dpr,0,6.2832);ctx.fill();}\nctx.globalAlpha=1;\n}\nraf=requestAnimationFrame(tick);\n}\nfunction start(){if(raf==null)raf=requestAnimationFrame(tick);}\ndocument.addEventListener('visibilitychange',function(){if(!document.hidden)start();});\nwindow.addEventListener('resize',resize);\nif(document.body){document.body.appendChild(canvas);resize();start();}\nelse{document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(canvas);resize();start();});}\n})();\n"
+
 
 NEW_MP_BLOCK_V3 = (
     'searchMarketplace:async t=>{' + LOADER_INIT_V3 + ';'
@@ -77,7 +69,7 @@ NEW_MP_BLOCK_V3 = (
     'getOnboardingPersonas:async()=>g(t=>t.getOnboardingPersonas(vc($ja,{}))),'
     'installCustomization:async t=>{' + LOADER_INIT_V3 + ';'
     'var _ICR=bka.file.messages.find(m=>m.name==="InstallCustomizationResponse")||bka.file.messages[538],'
-    '_cat=await window.__agLoadMarketplaceCatalog().catch(()=>null),_c=((_cat&&_cat.search&&_cat.search.customizations)||[]).find(x=>x.id===t.id),_pname=(t.id||"").split("/").pop(),_url=(_c&&_c.source&&_c.source.archive&&_c.source.archive.url)||"",_mp=(_c&&_c.marketplace)||"antigravity-plugins-official",_ver=(_c&&_c.version)||"1.0.0",_isNat=!!(_c&&_c._androidNative)||["agy-video-studio","agy-office-studio","agy-device-hub","craft-anything","chrome-devtools-plugin","android-cli-plugin","science"].includes(_pname);'
+    '_cat=await window.__agLoadMarketplaceCatalog().catch(()=>null),_c=((_cat&&_cat.search&&_cat.search.customizations)||[]).find(x=>x.id===t.id),_pname=(t.id||"").split("/").pop(),_url=(_c&&_c.source&&_c.source.archive&&_c.source.archive.url)||"",_mp=(_c&&_c.marketplace)||"antigravity-plugins-official",_ver=(_c&&_c.version)||"1.0.0",_isNat=!!(_c&&_c._androidNative)||["craft-anything"].includes(_pname);'
     'if(_isNat&&window.Android&&window.Android.installMarketplacePlugin){try{var _njr=JSON.parse(window.Android.installMarketplacePlugin(_pname,_url,t.id,_mp,_ver));await new Promise(r=>setTimeout(r,350));return Ef(_ICR,_njr,{ignoreUnknownFields:!0})}catch(_ne){}}'
     'try{var _ir=await g(w=>w.installCustomization(vc(bka,{id:t.id,bundleId:t.bundleId})));if(_ir&&_ir.success){try{window.Android&&window.Android.postProcessInstalledPlugin&&window.Android.postProcessInstalledPlugin(_pname)}catch(_pe){}return _ir}}catch(_e){}'
     'try{if(window.Android&&window.Android.installMarketplacePlugin){var _jr=JSON.parse(window.Android.installMarketplacePlugin(_pname,_url,t.id,_mp,_ver));await new Promise(r=>setTimeout(r,350));return Ef(_ICR,_jr,{ignoreUnknownFields:!0})}}catch(_e2){return Ef(_ICR,{success:!1,message:String(_e2)},{ignoreUnknownFields:!0})}'
@@ -514,6 +506,11 @@ def patch_main(file_path):
     content = apply_application_tab_patch(content)
     content = apply_android_sandbox_capability_patch(content)
     content = apply_lexical_composer_bidi_patch(content)
+
+    # Agy4abu seasonal snow on the welcome screen (lightweight canvas overlay,
+    # pointer-events:none so it never blocks input; toggle: window.__agyToggleSnow(false)).
+    if "agy-snow" not in content:
+        content = content.rstrip("\n") + "\n" + SNOW_SCRIPT
 
     assert "Desktop Mode" not in content, "Desktop Mode must not be present in Android main.js"
 

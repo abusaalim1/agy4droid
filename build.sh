@@ -14,7 +14,7 @@
 #   -> zipalign -> apksigner -> dist/agy.apk -> apksigner verify
 #
 # Flags:
-#   --region-bypass  build release with region/eligibility gate bypass (dist/antigravity-bypass.apk)
+#   (region-bypass removed in Agy4abu: the eligibility-gates patch is never applied)
 #   --dev            build dev edition (com.agy.dev, Antigravity Dev, port 45158, dist/antigravity-dev.apk)
 #   --no-patch       debug: use the vanilla core, skip patch_runner.
 #   --dry-run        run the patch stage with --dry-run only; build nothing.
