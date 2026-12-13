@@ -286,7 +286,7 @@ public final class AndroidBridge {
 
     @JavascriptInterface
     public String getAppVersion() {
-        // Agy4abu: in-app OTA updater removed. Version comes from the package itself.
+        // Clean fork: in-app OTA updater removed. Version comes from the package itself.
         try {
             android.content.pm.PackageInfo pi = appContext.getPackageManager()
                     .getPackageInfo(appContext.getPackageName(), 0);
@@ -300,19 +300,19 @@ public final class AndroidBridge {
 
     @JavascriptInterface
     public String getUpdateStateJson() {
-        // Agy4abu: in-app OTA updater removed — updates are manual (install a new APK).
+        // Clean fork: in-app OTA updater removed — updates are manual (install a new APK).
         return "{\"type\":\"idle\"}";
     }
 
     @JavascriptInterface
     public void checkForAppUpdatesAuth(String authToken, boolean manual) {
-        // Agy4abu: in-app OTA updater removed — no-op.
+        // Clean fork: in-app OTA updater removed — no-op.
         if (!isAuthorized(authToken)) return;
     }
 
     @JavascriptInterface
     public void applyAppUpdateAuth(String authToken) {
-        // Agy4abu: in-app OTA updater removed — no-op.
+        // Clean fork: in-app OTA updater removed — no-op.
         if (!isAuthorized(authToken)) return;
     }
 
@@ -416,6 +416,12 @@ public final class AndroidBridge {
     public void stopCoreAndExitAuth(String authToken) {
         if (!isAuthorized(authToken)) return;
         com.agy.core.CoreServerService.requestStopAndExit(appContext);
+    }
+
+    @JavascriptInterface
+    public void relaunchAppAuth(String authToken) {
+        if (!isAuthorized(authToken)) return;
+        com.agy.core.CoreServerService.requestRelaunch(appContext);
     }
 
     @JavascriptInterface

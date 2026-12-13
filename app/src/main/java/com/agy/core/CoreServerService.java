@@ -38,6 +38,8 @@ public final class CoreServerService extends Service {
     private static final long AGENT_ACTIVITY_LEASE_MS = 90_000L;
 
     private static volatile CoreServerService runningInstance;
+    private static final java.util.concurrent.atomic.AtomicBoolean relaunchInProgress =
+            new java.util.concurrent.atomic.AtomicBoolean(false);
 
     private RuntimeManager runtime;
     private WakeLockHolder wakeLock;
@@ -83,6 +85,63 @@ public final class CoreServerService extends Service {
             CoreServiceLauncher.stop(context);
             finishUiActivity();
         }
+    }
+
+    /**
+     * Cleanly restarts CoreServerService (and language_server) in place and
+     * lets MainActivity reload the WebView onto the new engine generation.
+     * Used by upstream UI flows that require a relaunch (e.g. Gemini API Key).
+     */
+    public static void requestRelaunch(android.content.Context context) {
+        if (context == null) {
+            return;
+        }
+        if (!relaunchInProgress.compareAndSet(false, true)) {
+            Log.i(TAG, "requestRelaunch: already in progress, ignoring duplicate request");
+            return;
+        }
+        final android.content.Context appCtx = context.getApplicationContext();
+        final int port = CoreRuntimeState.httpsPort > 0 ? CoreRuntimeState.httpsPort : 45157;
+        CoreRuntimeState.serverUrl = null;
+        new Handler(Looper.getMainLooper()).post(() -> {
+            MainActivity act = MainActivity.activeActivity;
+            if (act != null && !act.isFinishing() && !act.isDestroyed()) {
+                act.prepareForCoreRestart();
+            }
+        });
+        Thread t = new Thread(() -> {
+            try {
+                Log.i(TAG, "requestRelaunch: stopping CoreServerService");
+                CoreRuntimeState.intentionalStop = true;
+                CoreServiceLauncher.stop(appCtx);
+                long deadline = System.currentTimeMillis() + 5000L;
+                while (System.currentTimeMillis() < deadline) {
+                    if (!CoreRuntimeState.serviceRunning && !CoreReadyProbe.probeOnce(port)) {
+                        break;
+                    }
+                    try {
+                        Thread.sleep(150L);
+                    } catch (InterruptedException ignored) {
+                        break;
+                    }
+                }
+                try {
+                    Thread.sleep(250L);
+                } catch (InterruptedException ignored) {
+                }
+                Log.i(TAG, "requestRelaunch: starting CoreServerService");
+                CoreRuntimeState.intentionalStop = false;
+                CoreServiceLauncher.start(appCtx);
+            } catch (Throwable ex) {
+                Log.e(TAG, "requestRelaunch failed", ex);
+                CoreRuntimeState.lastError = "Failed to relaunch core: "
+                        + (ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName());
+            } finally {
+                relaunchInProgress.set(false);
+            }
+        }, "AgyCoreRelaunch");
+        t.setDaemon(true);
+        t.start();
     }
 
     private void schedulePowerCheckNow() {

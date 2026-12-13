@@ -61,7 +61,7 @@ function getInstalledAppVersion() {
       if (v) return String(v);
     }
   } catch (e) {}
-  return (CONFIG && CONFIG.appVersion) || VERSION || '2.38.5';
+  return (CONFIG && CONFIG.appVersion) || VERSION || '2.40.0';
 }
 
 function readNativeUpdaterState() {

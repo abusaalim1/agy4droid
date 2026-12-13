@@ -222,6 +222,7 @@ public class MainActivity extends Activity
         return webViewHost != null ? webViewHost.getWebView() : null;
     }
 
+
     /** Idempotent; called by AndroidBridge.onUiReady() on the main thread. */
     public void dismissSplash() {
         Log.i(TAG, "dismissSplash: fading out splashView (280ms)");

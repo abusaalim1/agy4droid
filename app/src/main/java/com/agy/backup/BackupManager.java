@@ -342,7 +342,7 @@ public final class BackupManager {
                 JSONObject manifest = new JSONObject();
                 manifest.put("magic", BACKUP_MAGIC);
                 manifest.put("schemaVersion", SCHEMA_VERSION);
-                String backupAppVersion = "2.38.5";
+                String backupAppVersion = "2.40.0";
                 try {
                     android.content.pm.PackageInfo bpi = appContext.getPackageManager()
                             .getPackageInfo(appContext.getPackageName(), 0);

@@ -48,3 +48,4 @@ tools/uber-apk-signer.jar
 # Scratch temporary work
 scratch/
 env/rust/agy-box/target/
+core/language_server.tar.gz
