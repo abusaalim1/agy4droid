@@ -17,8 +17,11 @@ log "[0/9] configure build edition and generated sources"
 if [ "$DEV_MODE" -eq 1 ]; then
     OUT_APK="$DIST_DIR/antigravity-dev.apk"
     log "  Configuring DEV edition: package=$PKG_DEV, label='$APP_NAME_DEV', port=$PORT_DEV"
+elif [ "${REGION_BYPASS:-0}" -eq 1 ]; then
+    OUT_APK="$DIST_DIR/antigravity-bypass.apk"
+    log "  Configuring RELEASE edition with REGION BYPASS: $OUT_APK"
 else
-    OUT_APK="$DIST_DIR/Antigravity.apk"
+    OUT_APK="$DIST_DIR/antigravity.apk"
     log "  Configuring STANDARD RELEASE edition (without region bypass): $OUT_APK"
 fi
 
@@ -56,5 +59,6 @@ if [ "$DEV_MODE" -eq 1 ]; then
     sed -i "s|package=\"$PKG\"|package=\"$PKG_DEV\"|g" "$TARGET_MANIFEST"
     sed -i "s|android:authorities=\"$PKG.updateprovider\"|android:authorities=\"$PKG_DEV.updateprovider\"|g" "$TARGET_MANIFEST"
     sed -i "s|android:authorities=\"$PKG.documents\"|android:authorities=\"$PKG_DEV.documents\"|g" "$TARGET_MANIFEST"
+    sed -i "s|android:authorities=\"$PKG.shizuku\"|android:authorities=\"$PKG_DEV.shizuku\"|g" "$TARGET_MANIFEST"
     sed -i "s|<application|<application android:debuggable=\"true\"|g" "$TARGET_MANIFEST"
 fi

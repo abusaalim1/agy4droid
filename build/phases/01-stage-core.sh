@@ -9,7 +9,7 @@ elif [ -f "${CORE_SRC}.tar.gz.part1" ]; then
     # Clean fork: the core archive is stored split (GitHub API blob size limit);
     # reassemble it byte-for-byte before unpacking.
     log "  reassembling split core archive: ${CORE_SRC}.tar.gz.part*"
-    cat "${CORE_SRC}.tar.gz.part1" "${CORE_SRC}.tar.gz.part2" "${CORE_SRC}.tar.gz.part3" > "${CORE_SRC}.tar.gz"
+    cat "${CORE_SRC}.tar.gz.part1" "${CORE_SRC}.tar.gz.part2" "${CORE_SRC}.tar.gz.part3" "${CORE_SRC}.tar.gz.part4" > "${CORE_SRC}.tar.gz"
     python3 -c "
 import tarfile, sys
 with tarfile.open(sys.argv[1], 'r:gz') as tar:
