@@ -174,6 +174,11 @@ public class MainActivity extends Activity
         startCoreService();
 
         handler.postDelayed(pollServer, 30);
+
+        // In-app update popup: check GitHub for a newer release shortly after
+        // launch (once per session, fail-silent). See com.agy.update.UpdateChecker.
+        handler.postDelayed(
+                () -> com.agy.update.UpdateChecker.checkOnce(this, themeManager), 8000);
     }
 
     private void startCoreService() {
