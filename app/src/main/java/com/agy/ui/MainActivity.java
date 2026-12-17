@@ -181,7 +181,7 @@ public class MainActivity extends Activity
         handler.postDelayed(pollServer, 30);
 
         // In-app update popup: check GitHub for a newer release shortly after
-        // launch (once per session, fail-silent). See com.agy.update.UpdateChecker.
+        // launch (throttled, fail-silent). See com.agy.update.UpdateChecker.
         handler.postDelayed(
                 () -> com.agy.update.UpdateChecker.checkOnce(this, themeManager), 8000);
     }
@@ -445,6 +445,10 @@ public class MainActivity extends Activity
         refreshTheme();
         syncForegroundNotificationIfPermitted();
         handler.postDelayed(this::requestStartupRuntimePermissionsIfNeeded, 700);
+        // Update popup also on resume (app may have been sitting in the
+        // background when a release shipped); UpdateChecker throttles itself.
+        handler.postDelayed(
+                () -> com.agy.update.UpdateChecker.checkOnce(this, themeManager), 4000);
     }
 
     @Override

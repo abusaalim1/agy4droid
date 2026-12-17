@@ -42,7 +42,7 @@ public final class LogExporter {
         StringBuilder sb = new StringBuilder();
         sb.append("=== Antigravity Diagnostics ===\n");
         sb.append("Timestamp: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date())).append("\n");
-        String verName = "2.41.2";
+        String verName = "2.41.3";
         long verCode = 62;
         if (context != null) {
             try {

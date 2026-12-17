@@ -2,7 +2,9 @@ package com.agy.update;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Handler;
@@ -11,47 +13,56 @@ import android.util.Log;
 
 import com.agy.theme.ThemeManager;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 
 /**
  * In-app update check for this fork (owner's own addition, 2026-12-14).
  *
- * On launch, asks GitHub for the latest release of abusaalim1/agy4droid and,
- * if it is newer than the installed build, shows a native dialog in the app's
- * own light/dark theme with Update / Later buttons. Update opens the APK
- * download (falling back to the release page) in the browser.
+ * On launch and on resume, asks GitHub for the latest release of
+ * abusaalim1/agy4droid and, if it is newer than the installed build, shows a
+ * native dialog in the app's own light/dark theme with Update / Later
+ * buttons. Update opens the APK download in the browser.
  *
- * Fail-silent by design: offline, API errors, or malformed responses never
- * surface to the user and never block the app. Checked at most once per
- * process, so a dismissed popup does not nag again in the same session.
+ * The version probe uses the github.com/releases/latest redirect (302 ->
+ * /releases/tag/vX.Y.Z), NOT api.github.com: the unauthenticated API allows
+ * only 60 requests/hour per IP, which mobile carrier NAT shares across many
+ * users, so the API check silently failed with 403 for real users and the
+ * popup never appeared (found 2026-12-17). The redirect has no such limit.
+ *
+ * Fail-silent by design: offline or malformed responses never surface to the
+ * user and never block the app. Attempts are throttled to one per 10 minutes
+ * and a version dismissed with Later is not shown again for 24 hours.
  */
 public final class UpdateChecker {
 
     private static final String TAG = "UpdateChecker";
-    private static final String LATEST_RELEASE_API =
-            "https://api.github.com/repos/abusaalim1/agy4droid/releases/latest";
     private static final String RELEASES_PAGE =
             "https://github.com/abusaalim1/agy4droid/releases/latest";
+    private static final String DOWNLOAD_BASE =
+            "https://github.com/abusaalim1/agy4droid/releases/download/";
+    private static final long MIN_ATTEMPT_INTERVAL_MS = 10 * 60 * 1000L;
+    private static final long DISMISS_QUIET_MS = 24 * 60 * 60 * 1000L;
+    private static final String PREFS = "agy_update";
+    private static final String KEY_DISMISSED_VERSION = "dismissed_version";
+    private static final String KEY_DISMISSED_AT = "dismissed_at";
 
-    private static volatile boolean checkedThisSession = false;
+    private static volatile long lastAttemptMs = 0;
+    private static volatile boolean dialogShowing = false;
 
     private UpdateChecker() {
     }
 
-    /** Fire-and-forget; safe to call from the main thread. */
+    /** Fire-and-forget; safe to call from the main thread (launch + resume). */
     public static void checkOnce(final Activity activity, final ThemeManager themeManager) {
-        if (activity == null || checkedThisSession) {
+        if (activity == null || dialogShowing) {
             return;
         }
-        checkedThisSession = true;
+        long now = System.currentTimeMillis();
+        if (now - lastAttemptMs < MIN_ATTEMPT_INTERVAL_MS) {
+            return;
+        }
+        lastAttemptMs = now;
         Thread worker = new Thread(new Runnable() {
             @Override
             public void run() {
@@ -71,21 +82,18 @@ public final class UpdateChecker {
         if (installed == null) {
             return;
         }
-        JSONObject release = fetchLatestRelease();
-        if (release == null) {
-            return;
-        }
-        String tag = release.optString("tag_name", "").trim();
-        String latest = stripLeadingV(tag);
+        String tag = fetchLatestTag();
+        String latest = stripLeadingV(tag == null ? "" : tag.trim());
         if (latest.isEmpty() || compareVersions(latest, installed) <= 0) {
             Log.i(TAG, "up to date: installed=" + installed + " latest=" + latest);
             return;
         }
-        String notes = cleanNotes(release.optString("body", ""));
-        String downloadUrl = apkDownloadUrl(release);
-        if (downloadUrl == null || downloadUrl.isEmpty()) {
-            downloadUrl = release.optString("html_url", RELEASES_PAGE);
+        if (wasDismissedRecently(activity, latest)) {
+            Log.i(TAG, "update v" + latest + " dismissed recently, staying quiet");
+            return;
         }
+        String notes = "";
+        String downloadUrl = DOWNLOAD_BASE + "v" + latest + "/Antigravity.apk";
         final String latestVersion = latest;
         final String message = buildMessage(installed, latest, notes);
         final String url = downloadUrl;
@@ -107,13 +115,17 @@ public final class UpdateChecker {
             int theme = dark
                     ? android.R.style.Theme_Material_Dialog_Alert
                     : android.R.style.Theme_Material_Light_Dialog_Alert;
-            new AlertDialog.Builder(activity, theme)
+            dialogShowing = true;
+            AlertDialog dialog = new AlertDialog.Builder(activity, theme)
                     .setTitle("Update available")
                     .setMessage(message)
-                    .setPositiveButton("Update", (dialog, which) -> openUrl(activity, url))
-                    .setNegativeButton("Later", null)
+                    .setPositiveButton("Update", (d, which) -> openUrl(activity, url))
+                    .setNegativeButton("Later",
+                            (d, which) -> rememberDismissal(activity, latestVersion))
                     .setCancelable(true)
-                    .show();
+                    .create();
+            dialog.setOnDismissListener(d -> dialogShowing = false);
+            dialog.show();
             Log.i(TAG, "update popup shown for v" + latestVersion);
         } catch (Throwable t) {
             Log.i(TAG, "update popup not shown: " + t.getMessage());
@@ -158,45 +170,30 @@ public final class UpdateChecker {
         return text;
     }
 
-    private static String apkDownloadUrl(JSONObject release) {
-        JSONArray assets = release.optJSONArray("assets");
-        if (assets == null) {
-            return null;
-        }
-        for (int i = 0; i < assets.length(); i++) {
-            JSONObject asset = assets.optJSONObject(i);
-            if (asset == null) {
-                continue;
-            }
-            String name = asset.optString("name", "");
-            if (name.toLowerCase().endsWith(".apk")) {
-                return asset.optString("browser_download_url", null);
-            }
-        }
-        return null;
-    }
-
-    private static JSONObject fetchLatestRelease() {
+    /**
+     * Latest release tag via the github.com redirect:
+     * GET /releases/latest -> 302 Location: .../releases/tag/vX.Y.Z.
+     * No API token and no per-IP API rate limit involved.
+     */
+    private static String fetchLatestTag() {
         HttpURLConnection conn = null;
         try {
-            conn = (HttpURLConnection) new URL(LATEST_RELEASE_API).openConnection();
+            conn = (HttpURLConnection) new URL(RELEASES_PAGE).openConnection();
+            conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(8000);
-            conn.setRequestProperty("Accept", "application/vnd.github+json");
             conn.setRequestProperty("User-Agent", "Antigravity-Android");
-            if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) {
-                return null;
-            }
-            StringBuilder sb = new StringBuilder();
-            try (InputStream in = conn.getInputStream();
-                 BufferedReader reader = new BufferedReader(
-                         new InputStreamReader(in, StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
+            int code = conn.getResponseCode();
+            String location = conn.getHeaderField("Location");
+            if ((code == 301 || code == 302 || code == 303 || code == 307 || code == 308)
+                    && location != null) {
+                int idx = location.lastIndexOf("/tag/");
+                if (idx >= 0) {
+                    return location.substring(idx + 5).trim();
                 }
             }
-            return new JSONObject(sb.toString());
+            Log.i(TAG, "release redirect probe: HTTP " + code + " location=" + location);
+            return null;
         } catch (Throwable t) {
             Log.i(TAG, "release fetch failed: " + t.getMessage());
             return null;
@@ -204,6 +201,30 @@ public final class UpdateChecker {
             if (conn != null) {
                 conn.disconnect();
             }
+        }
+    }
+
+    private static boolean wasDismissedRecently(Activity activity, String version) {
+        try {
+            SharedPreferences prefs =
+                    activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            String dismissed = prefs.getString(KEY_DISMISSED_VERSION, "");
+            long at = prefs.getLong(KEY_DISMISSED_AT, 0);
+            return version.equals(dismissed)
+                    && System.currentTimeMillis() - at < DISMISS_QUIET_MS;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static void rememberDismissal(Activity activity, String version) {
+        try {
+            activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_DISMISSED_VERSION, version)
+                    .putLong(KEY_DISMISSED_AT, System.currentTimeMillis())
+                    .apply();
+        } catch (Throwable ignored) {
         }
     }
 
