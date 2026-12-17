@@ -28,6 +28,7 @@ src/core/updater-bridge.js
 src/core/backup-bridge.js
 src/core/toolbar-prefs-bridge.js
 src/core/power-bridge.js
+src/core/notification-bridge.js
 src/core/public-api.js
 
 bundle iife patches/web_optimizations.js

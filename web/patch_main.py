@@ -177,6 +177,16 @@ def patch_main(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
+    # Android WebView can keep DOM focus after its activity has gone to the background.
+    notification_gate = 'else if(typeof document==="undefined"||!document.hasFocus()){try{var g=new Notification(a.title'
+    visibility_gate = notification_gate.replace(
+        "||!document.hasFocus()", '||document.visibilityState==="hidden"||!document.hasFocus()'
+    )
+    if visibility_gate not in content:
+        content = must_replace(content, notification_gate, visibility_gate, "notification_visibility")
+        with open(file_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+
     if (
         "Android.getTheme" in content
         and "__agMpSmartV3" in content
